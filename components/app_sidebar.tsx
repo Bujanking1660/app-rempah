@@ -3,171 +3,139 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState, useEffect } from 'react'
+import { 
+  LayoutDashboard, 
+  Package, 
+  Inbox, 
+  ArrowRightLeft, 
+  FileText, 
+  Menu,
+  X,
+  Store
+} from 'lucide-react'
 
 type Props = {
   nama: string
   role: string
 }
 
-const menus = [
-  { 
-    href: '/dashboard', 
-    label: 'Dashboard',
-    icon: (active: boolean) => (
-      <svg className={`w-5 h-5 ${active ? 'text-emerald-600' : 'text-slate-500'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-      </svg>
-    )
-  },
-  { 
-    href: '/barang', 
-    label: 'Barang',
-    icon: (active: boolean) => (
-      <svg className={`w-5 h-5 ${active ? 'text-emerald-600' : 'text-slate-500'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-      </svg>
-    )
-  },
-  { 
-    href: '/barang_masuk', 
-    label: 'Barang Masuk',
-    icon: (active: boolean) => (
-      <svg className={`w-5 h-5 ${active ? 'text-emerald-600' : 'text-slate-500'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 11l3-3m0 0l3 3m-3-3v8m0-13a9 9 0 110 18 9 9 0 010-18z" />
-      </svg>
-    )
-  },
-  { 
-    href: '/transaksi', 
-    label: 'Transaksi',
-    icon: (active: boolean) => (
-      <svg className={`w-5 h-5 ${active ? 'text-emerald-600' : 'text-slate-500'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-      </svg>
-    )
-  },
-  { 
-    href: '/report', 
-    label: 'Report',
-    icon: (active: boolean) => (
-      <svg className={`w-5 h-5 ${active ? 'text-emerald-600' : 'text-slate-500'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-      </svg>
-    )
-  },
-]
-
 export default function AppSidebar({ nama, role }: Props) {
   const pathname = usePathname()
-  const [open, setOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false)
 
-  // Close sidebar on route change
+  // Close sidebar on route change on mobile
   useEffect(() => {
-    setOpen(false)
+    setIsOpen(false)
   }, [pathname])
 
-  // Prevent body scroll when sidebar is open on mobile
-  useEffect(() => {
-    if (open) {
-      document.body.style.overflow = 'hidden'
-    } else {
-      document.body.style.overflow = ''
-    }
-    return () => {
-      document.body.style.overflow = ''
-    }
-  }, [open])
+  const ownerMenus = [
+    { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+    { href: '/barang', label: 'Barang', icon: Package },
+    { href: '/barang_masuk', label: 'Barang Masuk', icon: Inbox },
+    { href: '/transaksi', label: 'Transaksi', icon: ArrowRightLeft },
+    { href: '/report', label: 'Report', icon: FileText },
+  ]
+
+  const petugasMenus = [
+    { href: '/petugas', label: 'Data Barang', icon: Package },
+  ]
+
+  const menus = role === 'petugas' ? petugasMenus : ownerMenus
 
   return (
     <>
-      {/* Mobile hamburger button */}
-      <button
-        onClick={() => setOpen(true)}
-        className="fixed top-4 left-4 z-50 md:hidden p-2.5 rounded-2xl bg-slate-900 text-white shadow-lg shadow-slate-900/20 active:scale-95 transition-transform"
-        aria-label="Open menu"
+      {/* Mobile Hamburger Button */}
+      <button 
+        onClick={() => setIsOpen(true)}
+        className="md:hidden fixed top-4 left-4 z-50 p-2 rounded-xl bg-white/50 backdrop-blur-md border border-white/20 shadow-sm text-slate-700 hover:bg-white transition-colors"
       >
-        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
+        <Menu size={20} />
       </button>
 
-      {/* Overlay backdrop */}
-      {open && (
-        <div
-          className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm md:hidden animate-in fade-in duration-200"
-          onClick={() => setOpen(false)}
+      {/* Mobile Overlay */}
+      {isOpen && (
+        <div 
+          className="md:hidden fixed inset-0 z-40 bg-slate-900/40 backdrop-blur-sm transition-opacity"
+          onClick={() => setIsOpen(false)}
         />
       )}
 
-      {/* Sidebar */}
-      <aside
-        className={`
-          fixed inset-y-0 left-0 z-50 w-72 bg-slate-900 flex flex-col transition-transform duration-300 ease-out
-          md:sticky md:top-0 md:h-screen md:translate-x-0
-          ${open ? 'translate-x-0' : '-translate-x-full'}
-        `}
-      >
-        <div className="p-6 md:p-8">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-emerald-500 rounded-2xl flex items-center justify-center shadow-lg shadow-emerald-500/20">
-                <svg className="w-6 h-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                </svg>
-              </div>
-              <div>
-                <h1 className="text-xl font-bold text-white tracking-tight">RempahApp</h1>
-                <p className="text-[10px] uppercase tracking-widest text-emerald-500 font-bold">Inventory System</p>
-              </div>
+      {/* Sidebar Content */}
+      <aside className={`
+        fixed inset-y-0 left-0 z-50 w-72 md:w-64 bg-white/80 backdrop-blur-xl border-r border-slate-200/50 flex flex-col transition-transform duration-300 ease-in-out md:transition-none
+        ${isOpen ? 'translate-x-0' : '-translate-x-full'}
+        md:translate-x-0 md:sticky md:top-0 md:h-screen
+      `}>
+        {/* Header */}
+        <div className="flex items-center justify-between p-6">
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-xl shadow-lg shadow-emerald-500/20">
+              <Store className="w-5 h-5 text-white" />
             </div>
+            <div>
+              <h1 className="text-lg font-bold bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-600">Rempah App</h1>
+              <p className="text-[10px] uppercase tracking-wider font-semibold text-emerald-600">
+                Sistem Kelola
+              </p>
+            </div>
+          </div>
+          <button 
+            onClick={() => setIsOpen(false)}
+            className="md:hidden p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition-colors"
+          >
+            <X size={20} />
+          </button>
+        </div>
 
-            {/* Close button - mobile only */}
-            <button
-              onClick={() => setOpen(false)}
-              className="md:hidden p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
-              aria-label="Close menu"
-            >
-              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
+        {/* User Profile */}
+        <div className="px-6 pb-6 border-b border-slate-100">
+          <div className="flex items-center gap-3 p-3 rounded-2xl bg-gradient-to-br from-slate-50 to-slate-100/50 border border-slate-200/60 shadow-sm">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-emerald-100 to-teal-50 flex items-center justify-center border border-emerald-200/50">
+              <span className="text-emerald-700 font-bold text-sm">
+                {nama.charAt(0).toUpperCase()}
+              </span>
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-sm font-semibold text-slate-800 truncate">{nama}</p>
+              <p className="text-xs font-medium text-emerald-600 capitalize">{role}</p>
+            </div>
           </div>
         </div>
 
-        <nav className="flex-1 px-4 py-2 overflow-y-auto">
-          <ul className="space-y-1.5">
+        {/* Navigation */}
+        <nav className="flex-1 px-4 py-6 overflow-y-auto">
+          <div className="mb-3 px-2">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Menu Utama</p>
+          </div>
+          <ul className="space-y-1">
             {menus.map((menu) => {
-              const active = pathname.startsWith(menu.href)
+              const isActive = pathname === menu.href || pathname?.startsWith(menu.href + '/')
+              const Icon = menu.icon
               return (
                 <li key={menu.href}>
                   <Link
                     href={menu.href}
-                    className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-medium transition-all group ${
-                      active 
-                        ? 'bg-emerald-500/10 text-emerald-400' 
-                        : 'text-slate-400 hover:bg-white/5 hover:text-white'
-                    }`}
+                    className={`
+                      flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200
+                      ${isActive 
+                        ? 'bg-emerald-50 text-emerald-700 shadow-sm shadow-emerald-100/50 ring-1 ring-emerald-200/50' 
+                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'}
+                    `}
                   >
-                    {menu.icon(active)}
-                    <span className="flex-1">{menu.label}</span>
-                    {active && <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 shadow-lg shadow-emerald-500/40" />}
+                    <Icon size={18} className={isActive ? 'text-emerald-600' : 'text-slate-400'} />
+                    {menu.label}
                   </Link>
                 </li>
               )
             })}
           </ul>
         </nav>
-
-        <div className="p-4 mx-4 mb-4 rounded-3xl bg-white/5 border border-white/5">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-slate-700 to-slate-800 flex items-center justify-center text-white font-bold border border-white/10">
-              {nama.charAt(0)}
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold text-white truncate">{nama}</p>
-              <p className="text-[10px] text-slate-500 uppercase font-bold tracking-wider">{role}</p>
-            </div>
-          </div>
+        
+        {/* Footer */}
+        <div className="p-4 border-t border-slate-100 bg-slate-50/50">
+          <p className="text-xs text-center text-slate-400 font-medium">
+            &copy; {new Date().getFullYear()} Rempah App
+          </p>
         </div>
       </aside>
     </>

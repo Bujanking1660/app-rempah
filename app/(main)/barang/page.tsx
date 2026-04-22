@@ -35,6 +35,10 @@ export default async function BarangPage({
     .eq('id', user.id)
     .single()
 
+  if (profile?.role === 'petugas') {
+    redirect('/petugas')
+  }
+
   const { data, error } = await supabase
     .from('barang')
     .select('id_barang, nama_barang, harga, stok, jenis_stok, is_active')

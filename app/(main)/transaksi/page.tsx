@@ -52,6 +52,10 @@ export default async function TransaksiPage({
     .eq('id', user.id)
     .single()
 
+  if (currentProfile?.role === 'petugas') {
+    redirect('/petugas')
+  }
+
   const { data: transaksiData, error: transaksiError } = await supabase
     .from('transaksi')
     .select(`

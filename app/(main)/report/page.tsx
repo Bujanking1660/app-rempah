@@ -93,6 +93,10 @@ export default async function ReportPage({
     .eq('id', user.id)
     .single()
 
+  if (profile?.role === 'petugas') {
+    redirect('/petugas')
+  }
+
   const currentMonth = getCurrentMonthValue()
   const selectedMonth = month || currentMonth
   const selectedWeek = Number(week || 1)
@@ -369,4 +373,4 @@ export default async function ReportPage({
       </div>
     </div>
   )
-}
+}

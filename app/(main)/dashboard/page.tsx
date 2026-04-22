@@ -33,9 +33,20 @@ export default async function DashboardPage() {
   const {
     data: { user },
   } = await supabase.auth.getUser()
+  
 
   if (!user) {
     redirect('/login')
+  }
+
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .single()
+
+  if (profile?.role === 'petugas') {
+    redirect('/petugas')
   }
 
   const { count: totalBarang } = await supabase
@@ -268,4 +279,4 @@ export default async function DashboardPage() {
       </div>
     </div>
   )
-}
+}

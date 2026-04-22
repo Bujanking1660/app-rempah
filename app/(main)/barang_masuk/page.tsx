@@ -50,6 +50,10 @@ export default async function BarangMasukPage({
     .eq('id', user.id)
     .single()
 
+  if (currentProfile?.role === 'petugas') {
+    redirect('/petugas')
+  }
+
   const { data: barangMasukData, error: barangMasukError } = await supabase
     .from('barang_masuk')
     .select(`
